@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company</title>
+</head>
+<body>
+    <h1>
+        Name: abdelrahman mohamed ahmed <br>
+        ID: 23101577
+    </h1>
+    <h2>Company products</h2>
+    <table border="1" id="company table">
+        <tr>
+            <th>Product Name</th>
+            <th>Product ID</th>
+            <th>Price</th>
+        </tr>
+    </table>
+    <br>
+    <button onclick="addProduct()">Add Product</button>
+    <button onclick="removeProduct()">Remove Product</button>
+    <script>
+        products = [
+            { name: 'Laptop', id: 'P001', price: '$1000' },
+            { name: 'Smartphone', id: 'P002', price: '$500' },
+            { name: 'Tablet', id: 'P003', price: '$300' },
+            { name: 'Monitor', id: 'P004', price: '$200' },
+            { name: 'Keyboard', id: 'P005', price: '$50' }
+        ];
+        const table = document.getElementById('company table');
+        products.forEach(product => {
+            const row = `<tr>
+                <td>${product.name}</td>
+                <td>${product.id}</td>
+                <td>${product.price}</td>
+            </tr>`;
+            table.innerHTML += row;
+        });
+        function addProduct() {
+            const table = document.getElementById('company table');
+            const productName = prompt("Enter product name:");
+            const productId = prompt("Enter product ID:");
+            const price = prompt("Enter product price:");
+            const row = `<tr>
+                <td>${productName}</td>
+                <td>${productId}</td>
+                <td>${price}</td>
+            </tr>`;
+            table.innerHTML += row;
+        }
+        function removeProduct() {
+            const table = document.getElementById('company table');
+            const productId = prompt("Enter product ID to remove:");
+            for (let i = 1; i < table.rows.length; i++) {
+                if (table.rows[i].cells[1].innerText === productId) {
+                    table.deleteRow(i);
+                    alert("Product removed.");
+                    return;
+                }
+            }
+            alert("Product ID not found.");
+        }
+    </script>
+</body>
+</html>
